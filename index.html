@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>心屿微光 · 校园隐形压力疗愈所 | 合群困境 & 未来焦虑深度自测</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            /* 治愈柔和渐变背景 — 晨曦奶油般温暖 */
+            background: linear-gradient(145deg, #fff3ec 0%, #ffe6dc 100%);
+            font-family: 'Microsoft YaHei', '黑体', 'Segoe UI', 'Helvetica Neue', 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #3e2c28;
+            padding: 1.2rem 0.9rem;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 装饰柔光微尘 - 移动端减少性能开销，保留氛围 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255,215,180,0.2) 1px, transparent 1px),
+                              radial-gradient(circle at 80% 70%, rgba(255,200,150,0.15) 1px, transparent 1px);
+            background-size: 35px 35px, 45px 45px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 移动端全局文字微调 */
+        @media (max-width: 640px) {
+            body {
+                padding: 0.9rem 0.7rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+            }
+            .hero .sub {
+                font-size: 0.9rem;
+                padding: 0.3rem 1rem;
+            }
+            .card-header {
+                font-size: 1.35rem;
+                padding: 1rem 1.2rem 0.5rem 1.2rem;
+            }
+            .card-content {
+                padding: 1rem 1.2rem 1.4rem 1.2rem;
+            }
+            .game-scene {
+                padding: 1rem;
+                margin-bottom: 1.3rem;
+            }
+            .scene-title {
+                font-size: 1.1rem;
+            }
+            .game-btn {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+                flex: 1 0 auto;
+                min-width: 105px;
+                text-align: center;
+            }
+            .game-options {
+                gap: 10px;
+                margin: 0.8rem 0;
+            }
+            .method-list, .deep-analyze {
+                padding: 1rem;
+            }
+            .global-solutions {
+                padding: 1.2rem 1rem;
+                margin: 1.5rem 0;
+            }
+            .methods-flex {
+                gap: 0.9rem;
+            }
+            .method-card {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+            .quiz-section {
+                padding: 1.2rem 1rem;
+            }
+            .quiz-item {
+                padding: 0.8rem 1rem;
+            }
+            .quiz-question {
+                font-size: 0.92rem;
+                font-weight: 700;
+            }
+            .quiz-options label {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+            .btn-check {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            .quiz-result {
+                font-size: 0.9rem;
+                padding: 0.9rem;
+            }
+            footer {
+                font-size: 0.75rem;
+                margin-top: 1.5rem;
+            }
+        }
+
+        /* 大按钮点击区域优化 */
+        .game-btn, .btn-check, .reset-btn {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Microsoft YaHei', '黑体', 'Segoe UI', sans-serif;
+        }
+
+        .game-btn:active, .btn-check:active {
+            transform: scale(0.96);
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 1.8rem;
+            animation: softAppear 0.7s ease-out;
+        }
+
+        @keyframes softAppear {
+            from { opacity: 0; transform: translateY(-12px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #df8f6c, #b96f4a, #9b5a3c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 6px rgba(160, 100, 60, 0.1);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 0.95rem;
+            color: #a5735b;
+            background: rgba(255, 245, 235, 0.8);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            font-weight: 500;
+        }
+
+        .intro-card {
+            background: #ffffffcc;
+            backdrop-filter: blur(8px);
+            border-radius: 36px;
+            padding: 1rem 1.3rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 6px 14px rgba(140, 80, 50, 0.08);
+            border: 1px solid #ffded0;
+            text-align: center;
+            font-weight: 500;
+            color: #724b34;
+            font-size: 0.92rem;
+        }
+
+        .pressure-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.6rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: #fffef7ee;
+            backdrop-filter: blur(2px);
+            border-radius: 36px;
+            box-shadow: 0 15px 25px rgba(120, 70, 45, 0.08);
+            transition: all 0.2s ease;
+            border: 1px solid #ffdecb;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1rem 1.3rem 0.5rem 1.3rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px solid #f7cfb5;
+            color: #7c533b;
+        }
+
+        .card-header .icon {
+            font-size: 1.7rem;
+        }
+
+        .card-content {
+            padding: 1.2rem 1.3rem 1.6rem 1.3rem;
+        }
+
+        /* 游戏化场景卡片 */
+        .game-scene {
+            background: #ffffffdb;
+            border-radius: 28px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(150, 90, 55, 0.06);
+            transition: 0.2s;
+            border-left: 6px solid #f0bc94;
+        }
+
+        .scene-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: #b45f3b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        .scene-story {
+            background: #fff3ea;
+            padding: 0.8rem 1rem;
+            border-radius: 24px;
+            color: #4a2f23;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            border: 1px solid #ffddca;
+            font-size: 0.9rem;
+        }
+
+        .game-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0.8rem 0 0.5rem 0;
+        }
+
+        .game-btn {
+            background: #f5e6de;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #7b4a32;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #ffcdb1;
+            transition: 0.2s;
+            flex: 1 0 auto;
+            min-width: 100px;
+        }
+
+        @media (max-width: 480px) {
+            .game-btn {
+                min-width: 85px;
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .game-btn:hover {
+            background: #ffded0;
+            transform: translateY(-2px);
+        }
+
+        .game-feedback {
+            background: #fef3ea;
+            border-radius: 20px;
+            padding: 0.8rem 1rem;
+            margin-top: 0.8rem;
+            font-size: 0.88rem;
+            color: #5a3a2a;
+            border-left: 4px solid #e2a17a;
+        }
+
+        .mind-tip {
+            font-size: 0.8rem;
+            color: #cb8b62;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 破局指南 */
+        .method-list, .deep-analyze {
+            background: #fff3ebc2;
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            padding: 1rem 1.2rem;
+            margin-top: 1.2rem;
+            border: 1px solid #ffd7bf;
+        }
+
+        .method-list h4, .deep-analyze h5 {
+            color: #b55c32;
+            margin-bottom: 10px;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .method-list ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .method-list li {
+            margin-bottom: 8px;
+            display: flex;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: #4f3426;
+        }
+
+        .method-list li::before {
+            content: "✨";
+            flex-shrink: 0;
+        }
+
+        .global-solutions {
+            background: #fff3e8dd;
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 1.3rem 1.2rem;
+            margin: 1.8rem 0 1.8rem;
+            border: 1px solid #f7cfb5;
+        }
+
+        .global-solutions h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #9a5a3a;
+            margin-bottom: 0.5rem;
+        }
+
+        .methods-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        .method-card {
+            flex: 1;
+            min-width: 180px;
+            background: #ffffffba;
+            border-radius: 24px;
+            padding: 0.8rem 1rem;
+            border: 1px solid #fad6bd;
+            font-size: 0.88rem;
+        }
+
+        .method-card strong {
+            display: block;
+            color: #aa6842;
+            margin-bottom: 5px;
+        }
+
+        /* 自测区域移动友好 */
+        .quiz-section {
+            background: #fffaf5cc;
+            backdrop-filter: blur(6px);
+            border-radius: 36px;
+            padding: 1.3rem 1.2rem;
+            margin: 1.8rem 0 1.8rem;
+            border: 1px solid #ffdecb;
+        }
+
+        .quiz-section h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #9a5a3a;
+            margin-bottom: 0.3rem;
+        }
+
+        .quiz-item {
+            background: #fff5ed;
+            border-radius: 24px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.9rem;
+            border: 1px solid #ffe2cf;
+        }
+
+        .quiz-question {
+            font-weight: 700;
+            color: #794c34;
+            font-size: 0.92rem;
+            margin-bottom: 8px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .quiz-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1e2d8;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            border: 1px solid #ffcfb3;
+            color: #5f3e2c;
+            transition: 0.1s;
+        }
+
+        .quiz-options input {
+            width: 16px;
+            height: 16px;
+            accent-color: #e2a17a;
+            margin: 0;
+        }
+
+        .btn-check {
+            background: #e6b48b;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #3b281f;
+            box-shadow: 0 4px 10px rgba(150, 80, 40, 0.15);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .reset-btn {
+            background: #e0cdbe;
+            color: #5b3f2f;
+        }
+
+        .action-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
+        }
+
+        .quiz-result {
+            background: #fef1e6;
+            border-left: 6px solid #e2a17a;
+            padding: 0.9rem 1rem;
+            border-radius: 28px;
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            color: #573c2c;
+        }
+
+        footer {
+            text-align: center;
+            color: #b28163;
+            padding-top: 1rem;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>🌼 心屿微光 · 校园隐形压力疗愈所</h1>
+        <div class="sub">合群压力 ✦ 未来焦虑 · 温柔游戏中看见自己</div>
+    </div>
+
+    <div class="intro-card">
+        <p>🧸 “压力如影随形，但我们可以选择以温柔游戏的方式读懂它。”<br>点击下方场景中的选项，探索不同选择带来的内心回声——治愈不再沉重。</p>
+    </div>
+
+    <div class="pressure-stack">
+        <!-- ================= 合群压力卡片（游戏版） ================= -->
+        <div class="card">
+            <div class="card-header">
+                <span class="icon">🤝</span> 合群压力 · 剧本游剧场
+            </div>
+            <div class="card-content">
+                <p style="margin-bottom: 0.8rem; font-weight: 500;">💬 三个真实困境 · 由你选择剧情走向，每一份共鸣都是疗愈的开始。</p>
+
+                <!-- 场景 1 合群 · 聚餐抉择 -->
+                <div class="game-scene" id="peerScene1">
+                    <div class="scene-title">🎭 场景一 · 星落聚餐邀请</div>
+                    <div class="scene-story">📅 全班热情邀约今晚KTV聚餐，但你早已计划复习+健身。同学说“所有人都去哦，你也要到噢” 内心拉扯…… 你的选择？</div>
+                    <div class="game-options">
+                        <button class="game-btn" data-scene="peer1" data-choice="0">😰 委屈附和</button>
+                        <button class="game-btn" data-scene="peer1" data-choice="1">🌿 温和坚定拒绝</button>
+                        <button class="game-btn" data-scene="peer1" data-choice="2">😔 答应却抱怨</button>
+                    </div>
+                    <div class="game-feedback" id="peer1Feedback">✨ 点击选项，展开你的“合群抉择剧场”～</div>
+                </div>
+
+                <!-- 场景 2 合群 · 小组作业组队 -->
+                <div class="game-scene" id="peerScene2">
+                    <div class="scene-title">🎭 场景二 · 小组作业迷雾</div>
+                    <div class="scene-story">🧑‍🏫 自由组队截止日期临近，你性格内向害怕被拒绝，看着别人迅速成组，焦虑弥漫……</div>
+                    <div class="game-options">
+                        <button class="game-btn" data-scene="peer2" data-choice="0">🏃‍♂️ 硬着头皮询问却都满员</button>
+                        <button class="game-btn" data-scene="peer2" data-choice="1">📩 主动寻求老师帮助</button>
+                        <button class="game-btn" data-scene="peer2" data-choice="2">🫥 放弃等待挂科</button>
+                    </div>
+                    <div class="game-feedback" id="peer2Feedback">🎲 点击选项，解锁你的社交能量轨迹～</div>
+                </div>
+
+                <!-- 场景 3 合群 · 宿舍作息 -->
+                <div class="game-scene" id="peerScene3">
+                    <div class="scene-title">🎭 场景三 · 深夜星轨噪音</div>
+                    <div class="scene-story">🌙 凌晨一点室友外放游戏、连麦开黑，你明早有早八，却害怕开口破坏关系……</div>
+                    <div class="game-options">
+                        <button class="game-btn" data-scene="peer3" data-choice="0">🎧 忍着不发声</button>
+                        <button class="game-btn" data-scene="peer3" data-choice="1">💬 温和沟通定公约</button>
+                        <button class="game-btn" data-scene="peer3" data-choice="2">🔥 爆发争吵</button>
+                    </div>
+                    <div class="game-feedback" id="peer3Feedback">🌙 点击选项，探索守护边界的温柔解法～</div>
+                </div>
+
+                <div class="method-list">
+                    <h4>🔓 合群压力 · 暖心指南</h4>
+                    <ul>
+                        <li><strong>聚餐压力</strong> – “这次我真有重要安排，下次一定参与哦” 真正的朋友不会因一次缺席而疏远。</li>
+                        <li><strong>组队社交</strong> – 勇敢向老师求助或者主动邀约独行侠，真诚比强融更有力量。</li>
+                        <li><strong>宿舍作息</strong> – 温和沟通公式 = 客观事实 + 感受 + 具体请求，关系反而更健康。</li>
+                    </ul>
+                </div>
+                <div class="deep-analyze">
+                    <h5>📖 内心小笺 · 为什么合群压力那么真实？</h5>
+                    <p>归属感是本能，但讨好永远不会带来真正的接纳。当你开始用“温和而坚定”代替“委屈求全”，你会在关系中找到更舒适的位置。记住：<strong>施加压力的人往往并未察觉</strong>——拒绝无效社交，是你对自己的尊重。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 未来焦虑卡片（游戏版） ================= -->
+        <div class="card">
+            <div class="card-header">
+                <span class="icon">🌿</span> 未来焦虑 · 迷宫冒险
+            </div>
+            <div class="card-content">
+                <p style="margin-bottom: 0.8rem; font-weight: 500;">🎲 每一个不安的念头，都可以在游戏中找到另一种叙事，一起积累勇气值。</p>
+
+                <!-- 场景 1 未来·毕业恐慌 -->
+                <div class="game-scene" id="futureScene1">
+                    <div class="scene-title">🌟 场景一 · 毕业季回响</div>
+                    <div class="scene-story">📰 刷到“史上最难就业季”，身边人开始疯狂投简历，你感觉还没毕业就被恐惧吞没，失眠加剧……</div>
+                    <div class="game-options">
+                        <button class="game-btn" data-scene="future1" data-choice="0">🌀 刷负面新闻内耗</button>
+                        <button class="game-btn" data-scene="future1" data-choice="1">📋 最小行动写简历</button>
+                        <button class="game-btn" data-scene="future1" data-choice="2">🛌 逃避刷剧摆烂</button>
+                    </div>
+                    <div class="game-feedback" id="future1Feedback">🌱 点击选项，解锁未来松弛感密钥～</div>
+                </div>
+
+                <!-- 场景 2 未来·同辈比较 -->
+                <div class="game-scene" id="futureScene2">
+                    <div class="scene-title">🌟 场景二 · 同辈展览馆</div>
+                    <div class="scene-story">🏆 朋友圈里同学又拿国奖、大厂实习offer，而你觉得自己一无是处，陷入“卷不动躺不平”模式。</div>
+                    <div class="game-options">
+                        <button class="game-btn" data-scene="future2" data-choice="0">😭 过度比较内耗</button>
+                        <button class="game-btn" data-scene="future2" data-choice="1">📴 关朋友圈写自我清单</button>
+                        <button class="game-btn" data-scene="future2" data-choice="2">😤 酸言酸语更焦虑</button>
+                    </div>
+                    <div class="game-feedback" id="future2Feedback">🍃 点击选项，找回你的独有步调～</div>
+                </div>
+
+                <!-- 场景 3 未来·选择焦虑 (考研/工作) -->
+                <div class="game-scene" id="futureScene3">
+                    <div class="scene-title">🌟 场景三 · 十字路口罗盘</div>
+                    <div class="scene-story">⚖️ 考研还是直接工作？每天搜遍经验贴，却迟迟不敢选，时间在纠结中消耗……</div>
+                    <div class="game-options">
+                        <button class="game-btn" data-scene="future3" data-choice="0">🔄 无限犹豫反复横跳</button>
+                        <button class="game-btn" data-scene="future3" data-choice="1">📝 决策平衡单+小步试错</button>
+                        <button class="game-btn" data-scene="future3" data-choice="2">😶 逃避导致恐慌加剧</button>
+                    </div>
+                    <div class="game-feedback" id="future3Feedback">🧭 点击选项，开启决策勇气之旅～</div>
+                </div>
+
+                <div class="method-list">
+                    <h4>🌟 未来焦虑 · 微光工具箱</h4>
+                    <ul>
+                        <li><strong>毕业恐慌</strong> – 把“我找不到工作”换成“我今天可以投一份简历/联系一位前辈”。</li>
+                        <li><strong>同辈压力</strong> – 每个人花期不同，把比较变成参考，写下“我的优势进展清单”。</li>
+                        <li><strong>选择焦虑</strong> – 没有完美答案，先动起来才会有新信息。允许自己试错，人生是旷野。</li>
+                    </ul>
+                </div>
+                <div class="deep-analyze">
+                    <h5>📖 未来迷雾 · 解码焦虑本质</h5>
+                    <p>未来的不确定性会激活大脑警报，但焦虑≠预言。把注意力拉回当下可控的小事，你会发现未来是由一个个“今天”铺成的。✨ 你的节奏就是最好的节奏。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 综合破局工具箱 -->
+    <div class="global-solutions">
+        <h3>🧩 综合破局工具箱 · 拥抱自愈力</h3>
+        <p style="margin-bottom: 0.5rem;">🌸 温柔应对隐形压力的核心心法（与游戏相呼应）</p>
+        <div class="methods-flex">
+            <div class="method-card"><strong>🗣️ 温柔沟通公式</strong> 宿舍/人际场景: 事实+感受+请求，不委屈不攻击。</div>
+            <div class="method-card"><strong>🧘 正念小憩</strong> 焦虑时做3次深呼吸，对自己说“压力只是一个信使”。</div>
+            <div class="method-card"><strong>📒 认知重写日记</strong> 记录消极自动思维，替换为“我拥有选择权”。</div>
+            <div class="method-card"><strong>🎯 未来三叉戟</strong> 画出三种可能路径，并写下下周一小步，缓解失控感。</div>
+        </div>
+    </div>
+
+    <!-- 自测板块 15题 + 细分评估 + 一键重置 -->
+    <div class="quiz-section">
+        <h3>📋 隐形压力自测 · 15项深度扫描</h3>
+        <p style="margin-bottom: 0.8rem; color:#9b6d53; font-size:0.85rem;">勾选真实感受，获取合群压力 / 未来焦虑细分得分，精准定位能量堵塞点。</p>
+        <div id="quizContainer">
+            <div class="quiz-item"><div class="quiz-question">1. 当班级聚餐/集体活动与你的个人计划冲突时，你是否会因怕不合群而放弃自己的安排？</div><div class="quiz-options"><label><input type="radio" name="q1" value="3"> 总是这样</label><label><input type="radio" name="q1" value="2"> 经常这样</label><label><input type="radio" name="q1" value="1"> 偶尔这样</label><label><input type="radio" name="q1" value="0"> 从不这样</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">2. 小组作业需要组队时，你是否因不擅长社交而感到很大压力，甚至硬着头皮找不熟的人？</div><div class="quiz-options"><label><input type="radio" name="q2" value="3"> 压力极大，很痛苦</label><label><input type="radio" name="q2" value="2"> 比较有压力</label><label><input type="radio" name="q2" value="1"> 稍微有点别扭</label><label><input type="radio" name="q2" value="0"> 毫无压力</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">3. 宿舍作息不一致时，你是否为了“合群”而压抑自己，不敢提出安静/早睡的需求？</div><div class="quiz-options"><label><input type="radio" name="q3" value="3"> 经常压抑不敢说</label><label><input type="radio" name="q3" value="2"> 有时想但很少开口</label><label><input type="radio" name="q3" value="1"> 偶尔会委婉提出</label><label><input type="radio" name="q3" value="0"> 会直接沟通或协商</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">4. 你是否经常担心“毕业即失业”，这种焦虑已经影响到你的日常生活或睡眠？</div><div class="quiz-options"><label><input type="radio" name="q4" value="3"> 非常严重，持续失眠</label><label><input type="radio" name="q4" value="2"> 比较明显，经常想</label><label><input type="radio" name="q4" value="1"> 偶尔担忧能调节</label><label><input type="radio" name="q4" value="0"> 几乎没有这种焦虑</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">5. 看到同学比赛拿奖、实习丰富时，你是否会陷入“躺不平卷不起”的自我怀疑？</div><div class="quiz-options"><label><input type="radio" name="q5" value="3"> 经常陷入，难自拔</label><label><input type="radio" name="q5" value="2"> 有时会影响心情</label><label><input type="radio" name="q5" value="1"> 偶尔有点羡慕</label><label><input type="radio" name="q5" value="0"> 基本不比较</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">6. 对于考研/工作等选择，你是否长期处于纠结、怕选错、怕努力白费的状态？</div><div class="quiz-options"><label><input type="radio" name="q6" value="3"> 非常纠结停滞不前</label><label><input type="radio" name="q6" value="2"> 经常纠结行动缓慢</label><label><input type="radio" name="q6" value="1"> 偶尔迷茫能推进</label><label><input type="radio" name="q6" value="0"> 目标清晰不纠结</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">7. 在社交场合，你是否经常假装喜欢大家的话题而隐藏自己的真实感受？</div><div class="quiz-options"><label><input type="radio" name="q7" value="3"> 总是隐藏</label><label><input type="radio" name="q7" value="2"> 经常隐藏</label><label><input type="radio" name="q7" value="1"> 偶尔隐藏</label><label><input type="radio" name="q7" value="0"> 从不隐藏</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">8. 当你的观点与多数人不一致时，你会选择沉默或违心附和吗？</div><div class="quiz-options"><label><input type="radio" name="q8" value="3"> 总是附和</label><label><input type="radio" name="q8" value="2"> 经常附和</label><label><input type="radio" name="q8" value="1"> 偶尔坚持自己</label><label><input type="radio" name="q8" value="0"> 始终坚持观点</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">9. 你是否因为担心别人觉得“不够努力”而强迫自己参与无意义的竞争或活动？</div><div class="quiz-options"><label><input type="radio" name="q9" value="3"> 经常这样</label><label><input type="radio" name="q9" value="2"> 有时这样</label><label><input type="radio" name="q9" value="1"> 偶尔会</label><label><input type="radio" name="q9" value="0"> 从不勉强</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">10. 对未来职业方向感到极度迷茫，一想到未来就心慌甚至想逃避？</div><div class="quiz-options"><label><input type="radio" name="q10" value="3"> 经常心慌逃避</label><label><input type="radio" name="q10" value="2"> 时常感到迷茫</label><label><input type="radio" name="q10" value="1"> 偶尔担忧</label><label><input type="radio" name="q10" value="0"> 方向清晰</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">11. 你是否因为看到同龄人成就而产生强烈的自我怀疑或焦虑？</div><div class="quiz-options"><label><input type="radio" name="q11" value="3"> 频繁产生</label><label><input type="radio" name="q11" value="2"> 较多产生</label><label><input type="radio" name="q11" value="1"> 偶尔轻微</label><label><input type="radio" name="q11" value="0"> 几乎不会</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">12. 对于父母/长辈的职业期望，你感到很大压力但又不敢表达真实想法？</div><div class="quiz-options"><label><input type="radio" name="q12" value="3"> 压力极大不敢说</label><label><input type="radio" name="q12" value="2"> 有压力但很少沟通</label><label><input type="radio" name="q12" value="1"> 偶尔提起但回避</label><label><input type="radio" name="q12" value="0"> 能坦诚交流</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">13. 你是否为了维持所谓“人脉”，经常参加不喜欢的社交活动导致疲惫？</div><div class="quiz-options"><label><input type="radio" name="q13" value="3"> 经常如此</label><label><input type="radio" name="q13" value="2"> 有时为此疲惫</label><label><input type="radio" name="q13" value="1"> 偶尔参加</label><label><input type="radio" name="q13" value="0"> 只选真正想去的</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">14. 对于考研/考公/求职等重大决策，你每天反复搜索信息但仍然下不了决心？</div><div class="quiz-options"><label><input type="radio" name="q14" value="3"> 长期瘫痪状态</label><label><input type="radio" name="q14" value="2"> 经常纠结无果</label><label><input type="radio" name="q14" value="1"> 偶尔犹豫能选择</label><label><input type="radio" name="q14" value="0"> 果断决策</label></div></div>
+            <div class="quiz-item"><div class="quiz-question">15. 你是否总感觉自己无论怎么努力，都无法达到自己或他人期望的标准？</div><div class="quiz-options"><label><input type="radio" name="q15" value="3"> 一直有挫败感</label><label><input type="radio" name="q15" value="2"> 经常力不从心</label><label><input type="radio" name="q15" value="1"> 偶尔会质疑</label><label><input type="radio" name="q15" value="0"> 符合自我期待</label></div></div>
+        </div>
+        <div class="action-group">
+            <button class="btn-check" id="checkStressBtn">🌸 查看压力评估结果</button>
+            <button class="btn-check reset-btn" id="resetQuizBtn">🔄 重置所有选项</button>
+        </div>
+        <div id="quizResult" class="quiz-result">
+            ✨ 点击按钮，获取你的隐形压力水平分析与行动方向（含合群/未来细分得分）
+        </div>
+    </div>
+
+    <footer>🌼 看见压力，温柔拥抱那个努力的自己 | 无论选择哪个选项，改变都可以从微小的觉察开始 🌼</footer>
+</div>
+
+<script>
+    // 游戏场景反馈映射（简短治愈版）
+    const feedbackMap = {
+        peer1: ["😔 你放弃复习假装融入，深夜却感到委屈。 — 偶尔迁就会累积内耗，下次请优先照顾自己的需求。", 
+                 "🌱 你温和地拒绝，发现同学并未疏远，你拥有了完整的个人时间，内心自洽。 — 真正的关系经得起拒绝。",
+                 "😩 你一边聚会一边抱怨，结束后后悔消耗情绪。 — 虚假合群不如高质量的独处。"],
+        peer2: ["😰 硬着头皮被拒多次，自信心受挫。 — 这不是你的错，可以换个策略求助老师。", 
+                 "📌 你主动找老师组队成功，或遇上默契搭档，高效完成任务！ — 寻求支持是勇气。",
+                 "😖 拖延到底，被随机分配后痛苦一学期。 — 主动一小步能改变局面。"],
+        peer3: ["🎧 你整夜戴耳机妥协，第二天精神崩溃。 — 压抑边界只会换来情绪反噬。", 
+                 "💬 你温柔定下静音公约，室友尊重并调整，夜晚恢复宁静。 — 温柔沟通带来双赢。",
+                 "🔥 吵架后冷战更压抑，宿舍关系降到冰点。 — 攻击性沟通很少解决问题。"],
+        future1: ["🌀 反复刷焦虑新闻，连简历都不敢投。 — 焦虑会被放大，需暂停深呼吸。",
+                  "📋 你写下恐惧，修改简历+学个小技能，压力变成行动力。 — 最小行动是治愈恐慌的良药。",
+                  "🛌 逃避刷剧，ddl逼近恐慌飙升。 — 一小步动起来比完美更重要。"],
+        future2: ["😭 越比较越痛苦，失眠自我否定。 — 比较是偷走快乐的小偷。",
+                  "📴 关掉朋友圈一周，专注自己的优势，内心渐平静。 — 每个人的花期不同。",
+                  "😤 酸言酸语让人疏远，孤独更甚。 — 欣赏他人也能滋养自己。"],
+        future3: ["🔄 每天刷帖却不敢选，时间白白流逝。 — 过度分析导致瘫痪。",
+                  "📊 做决策平衡单+找学长请教，方向清晰大半。 — 行动是消除迷茫的最佳解。",
+                  "😶 逃避至最后一刻，仓促决定后懊悔。 — 逃避只会让未来更被动。"]
+    };
+    
+    function initGameButtons() {
+        const allBtns = document.querySelectorAll('.game-btn');
+        allBtns.forEach(btn => {
+            btn.removeEventListener('click', gameHandler);
+            btn.addEventListener('click', gameHandler);
+        });
+    }
+    
+    function gameHandler(e) {
+        const scene = e.currentTarget.getAttribute('data-scene');
+        const choice = parseInt(e.currentTarget.getAttribute('data-choice'));
+        let feedbackId = '';
+        if(scene === 'peer1') feedbackId = 'peer1Feedback';
+        else if(scene === 'peer2') feedbackId = 'peer2Feedback';
+        else if(scene === 'peer3') feedbackId = 'peer3Feedback';
+        else if(scene === 'future1') feedbackId = 'future1Feedback';
+        else if(scene === 'future2') feedbackId = 'future2Feedback';
+        else if(scene === 'future3') feedbackId = 'future3Feedback';
+        
+        let message = '';
+        if(scene.startsWith('peer')) {
+            if(scene === 'peer1') message = feedbackMap.peer1[choice];
+            else if(scene === 'peer2') message = feedbackMap.peer2[choice];
+            else if(scene === 'peer3') message = feedbackMap.peer3[choice];
+        } else {
+            if(scene === 'future1') message = feedbackMap.future1[choice];
+            else if(scene === 'future2') message = feedbackMap.future2[choice];
+            else if(scene === 'future3') message = feedbackMap.future3[choice];
+        }
+        const feedbackDiv = document.getElementById(feedbackId);
+        if(feedbackDiv) {
+            feedbackDiv.innerHTML = `🎮 剧情走向：<br>${message}<div class="mind-tip">✨ 疗愈心语：每个选择都是认识自己的契机，下次可以尝试更照顾内心的选项～</div>`;
+        }
+    }
+    
+    // 自测逻辑（细分维度+重置）
+    const peerPressureQuestions = [1,2,3,7,8,9,13];
+    const futureAnxietyQuestions = [4,5,6,10,11,12,14,15];
+    function getSelectedValue(name) {
+        const radios = document.getElementsByName(name);
+        for(let i=0;i<radios.length;i++) if(radios[i].checked) return parseInt(radios[i].value);
+        return null;
+    }
+    function calculateDimensionScores() {
+        let peerTotal=0,futureTotal=0, allValid=true;
+        for(let i=1;i<=15;i++) {
+            let v = getSelectedValue('q'+i);
+            if(v===null) { allValid=false; break; }
+            if(peerPressureQuestions.includes(i)) peerTotal+=v;
+            if(futureAnxietyQuestions.includes(i)) futureTotal+=v;
+        }
+        return {peerTotal, futureTotal, allValid};
+    }
+    function getLevel(score,maxScore){
+        let r = score/maxScore;
+        if(r<=0.2) return "很低 🍃";
+        if(r<=0.45) return "轻度 🌱";
+        if(r<=0.7) return "中度 🌙";
+        return "较高 💙";
+    }
+    function evaluateStress(){
+        let {peerTotal,futureTotal,allValid}=calculateDimensionScores();
+        if(!allValid){
+            document.getElementById('quizResult').innerHTML="⚠️ 请先完成所有15道选择题再查看结果～ 每一个回答都在帮你靠近自己。";
+            return;
+        }
+        let total=peerTotal+futureTotal;
+        let maxPeer=21, maxFuture=24;
+        let peerLevel=getLevel(peerTotal,maxPeer);
+        let futureLevel=getLevel(futureTotal,maxFuture);
+        let overallMsg="";
+        if(total<=8) overallMsg="🌟 隐形压力很低，继续保持自我边界与关怀。";
+        else if(total<=18) overallMsg="🍃 轻度压力，偶尔会困扰，尝试使用工具箱中的温柔沟通会更好。";
+        else if(total<=30) overallMsg="🌙 中度压力，你已经承担了很多隐形负担，练习‘最小行动’能帮你轻盈一些。";
+        else overallMsg="💙 压力较高，你消耗了不少能量，请务必优先照顾自己，向信任的人求助完全值得。";
+        let peerAdvice=peerTotal>12?"合群压力偏高，从游戏场景中的温和拒绝开始练习。":peerTotal>6?"合群压力中等，从小边界开始忠于内心。":"合群压力低，边界感很棒。";
+        let futureAdvice=futureTotal>14?"未来焦虑偏高，把未来拆解成‘今天的一小步’。":futureTotal>8?"未来焦虑中等，写决策平衡单试试。":"未来焦虑低，有清晰掌控力。";
+        document.getElementById('quizResult').innerHTML=`<strong>${overallMsg}</strong><br>📊 综合总分：${total}/45<br><br>🧩 细分维度：<br>👥 合群压力得分：${peerTotal}/${maxPeer} (${peerLevel}) — ${peerAdvice}<br>🎓 未来焦虑得分：${futureTotal}/${maxFuture} (${futureLevel}) — ${futureAdvice}<br><br>💡 建议：${overallMsg}<br><span style="font-size:0.85rem;">✨ 压力是信号，游戏只是镜像，而你有改变的选择权。</span>`;
+    }
+    function resetAllRadios(){
+        document.querySelectorAll('.quiz-options input[type="radio"]').forEach(r=>r.checked=false);
+        document.getElementById('quizResult').innerHTML="✨ 所有选项已清空，重新勾选后可再次评估～";
+    }
+    document.getElementById('checkStressBtn').addEventListener('click',evaluateStress);
+    document.getElementById('resetQuizBtn').addEventListener('click',resetAllRadios);
+    initGameButtons();
+</script>
+</body>
+</html>
